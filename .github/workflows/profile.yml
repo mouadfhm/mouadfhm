@@ -1,0 +1,41 @@
+name: Refresh profile graphs
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      HAS_METRICS_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # METRICS_TOKEN: a personal access token with `repo` scope, so private repos count.
+      # Skipped without it, so the committed graphs are not replaced by public-only numbers.
+      - name: Stats and languages
+        if: env.HAS_METRICS_TOKEN == 'true'
+        run: node scripts/gen-stats.mjs
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake.svg?palette=github-dark&color_snake=#e8a838&color_dots=#1f2440,#5a3a1c,#8a5320,#c4772a,#e8a838
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "chore: refresh profile graphs"
+          git push

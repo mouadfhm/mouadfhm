@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Mouad Fahimi, full stack engineer building web and mobile products">
+  <style>
+    .f{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+    .m{font-family:ui-monospace,'SF Mono','Cascadia Code',Consolas,monospace}
+    .in{opacity:0;animation:in .9s cubic-bezier(.22,1,.36,1) forwards}
+    .d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}
+    @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .w{opacity:0;animation:cycle 9s infinite}
+    .w2{animation-delay:3s}.w3{animation-delay:6s}
+    @keyframes cycle{0%{opacity:0;transform:translateY(10px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-10px)}}
+    .c{animation:pulse 4.8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{fill-opacity:.12}50%{fill-opacity:.9}}
+    @media (prefers-reduced-motion:reduce){.in,.w,.c{animation:none;opacity:1}.w2,.w3{opacity:0}}
+  </style>
+  <defs>
+    <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#e8a838"/><stop offset="1" stop-color="#c4602d"/></linearGradient>
+    <pattern id="cells" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="16" height="16" rx="3" fill="#e8a838" fill-opacity=".07"/></pattern>
+  </defs>
+  <rect width="1200" height="340" rx="20" fill="#161a2e"/>
+  <rect x="760" y="40" width="396" height="260" fill="url(#cells)"/>
+  <g fill="#e8a838">
+    <rect class="c" x="782" y="62" width="16" height="16" rx="3" style="animation-delay:.2s"/>
+    <rect class="c" x="870" y="84" width="16" height="16" rx="3" style="animation-delay:1.1s"/>
+    <rect class="c" x="958" y="62" width="16" height="16" rx="3" style="animation-delay:2.3s"/>
+    <rect class="c" x="1068" y="106" width="16" height="16" rx="3" style="animation-delay:.7s"/>
+    <rect class="c" x="826" y="150" width="16" height="16" rx="3" style="animation-delay:3.1s"/>
+    <rect class="c" x="1002" y="172" width="16" height="16" rx="3" style="animation-delay:1.7s"/>
+    <rect class="c" x="914" y="216" width="16" height="16" rx="3" style="animation-delay:2.8s"/>
+    <rect class="c" x="1112" y="238" width="16" height="16" rx="3" style="animation-delay:.4s"/>
+    <rect class="c" x="782" y="260" width="16" height="16" rx="3" style="animation-delay:3.9s"/>
+    <rect class="c" x="1046" y="282" width="16" height="16" rx="3" style="animation-delay:1.4s"/>
+  </g>
+  <text class="m in" x="64" y="92" font-size="16" letter-spacing="3" fill="#e8a838">FULL STACK ENGINEER · CASABLANCA</text>
+  <text class="f in d1" x="60" y="172" font-size="80" font-weight="800" letter-spacing="-3" fill="#eef0f7">Mouad Fahimi</text>
+  <text class="f in d2" x="64" y="228" font-size="30" fill="#9aa0bd">I build</text>
+  <g class="f" font-size="30" font-weight="700" fill="#eef0f7">
+    <text class="w" x="170" y="228">marketplaces with Laravel and React.</text>
+    <text class="w w2" x="170" y="228">mobile apps that ship to both stores.</text>
+    <text class="w w3" x="170" y="228">real-time systems over WebSocket.</text>
+  </g>
+  <rect class="in d3" x="64" y="262" width="160" height="5" rx="2.5" fill="url(#bar)"/>
+</svg>
